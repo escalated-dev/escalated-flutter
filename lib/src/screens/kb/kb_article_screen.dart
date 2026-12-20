@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
@@ -7,6 +6,7 @@ import '../../providers/kb_provider.dart';
 import '../../theme/colors.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/loading_shimmer.dart';
+import '../../widgets/support_html.dart';
 
 class KbArticleScreen extends ConsumerStatefulWidget {
   final String slug;
@@ -129,63 +129,7 @@ class _KbArticleScreenState extends ConsumerState<KbArticleScreen> {
 
           // HTML body
           if (article.body != null && article.body!.isNotEmpty)
-            Html(
-              data: article.body!,
-              style: {
-                'body': Style(
-                  margin: Margins.zero,
-                  padding: HtmlPaddings.zero,
-                  fontSize: FontSize(15),
-                  lineHeight: const LineHeight(1.6),
-                  color: scheme.onSurface,
-                ),
-                'p': Style(margin: Margins.only(bottom: 12)),
-                'h1': Style(
-                  fontSize: FontSize(22),
-                  fontWeight: FontWeight.w700,
-                  margin: Margins.only(top: 16, bottom: 8),
-                ),
-                'h2': Style(
-                  fontSize: FontSize(19),
-                  fontWeight: FontWeight.w700,
-                  margin: Margins.only(top: 14, bottom: 8),
-                ),
-                'h3': Style(
-                  fontSize: FontSize(17),
-                  fontWeight: FontWeight.w600,
-                  margin: Margins.only(top: 12, bottom: 6),
-                ),
-                'a': Style(
-                  color: scheme.primary,
-                  textDecoration: TextDecoration.none,
-                ),
-                'code': Style(
-                  backgroundColor: scheme.surfaceContainerHighest,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 2,
-                  ).htmlPadding,
-                  fontFamily: 'monospace',
-                  fontSize: FontSize(13),
-                ),
-                'pre': Style(
-                  backgroundColor: scheme.surfaceContainerHigh,
-                  padding: const EdgeInsets.all(12).htmlPadding,
-                ),
-                'blockquote': Style(
-                  border: Border(
-                    left: BorderSide(
-                      color: scheme.primary.withValues(alpha: 0.4),
-                      width: 3,
-                    ),
-                  ),
-                  padding: const EdgeInsets.only(left: 12).htmlPadding,
-                  margin: Margins.only(top: 8, bottom: 8),
-                ),
-                'ul': Style(margin: Margins.only(bottom: 12)),
-                'ol': Style(margin: Margins.only(bottom: 12)),
-              },
-            ),
+            SupportHtml.article(article.body!),
 
           const SizedBox(height: 24),
           const Divider(),

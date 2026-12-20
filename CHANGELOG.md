@@ -30,6 +30,9 @@
 
 ### Fixed
 
+- Render ticket replies and knowledge base articles with current versions of
+  `html`, including 0.15.8. The temporary upper limit on the parser is removed.
+
 - Ticket payload parsing tolerates the allow-listed guest payload: staff with
   `id` 0 and empty `email`, `metadata` sent as `[]`, missing ids, and statuses
   sent as plain strings.
