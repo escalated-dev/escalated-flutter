@@ -64,7 +64,7 @@ EscalatedConfig(
 | `flutter_riverpod` | State management |
 | `go_router` | Navigation and routing |
 | `flutter_secure_storage` | Secure token persistence |
-| `flutter_html` | HTML rendering for knowledge base articles |
+| `flutter_widget_from_html_core` | HTML rendering for ticket replies and knowledge base articles |
 | `shimmer` | Loading placeholder animations |
 | `file_picker` | File selection for attachments |
 | `image_picker` | Image selection for attachments |

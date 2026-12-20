@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import '../l10n/app_localizations.dart';
 import '../models/reply.dart';
 import '../theme/colors.dart';
 import 'attachment_list.dart';
+import 'support_html.dart';
 
 class ReplyThread extends StatelessWidget {
   final List<Reply> replies;
@@ -96,22 +96,7 @@ class _ReplyCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Html(
-            data: reply.body,
-            style: {
-              'body': Style(
-                margin: Margins.zero,
-                padding: HtmlPaddings.zero,
-                fontSize: FontSize(14),
-                color: scheme.onSurface,
-              ),
-              'p': Style(margin: Margins.only(bottom: 8)),
-              'a': Style(
-                color: scheme.primary,
-                textDecoration: TextDecoration.none,
-              ),
-            },
-          ),
+          SupportHtml.reply(reply.body),
           if (reply.attachments.isNotEmpty) ...[
             const SizedBox(height: 12),
             AttachmentList(attachments: reply.attachments),
